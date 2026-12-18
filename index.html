@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f5">
+  <meta name="description" content="Personal profile of Mohammed Shazi, Backend & AI Software Engineer.">
+  <title>Mohammed Shazi — Backend &amp; AI Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f3f6f5;
+      --card: #ffffff;
+      --text: #172521;
+      --muted: #6d7a75;
+      --line: #e6ece9;
+      --accent: #167b63;
+      --accent-soft: #e8f5ef;
+      --shadow: 0 24px 70px rgb(28 59 47 / 10%);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #111916;
+      --card: #19231f;
+      --text: #edf5f1;
+      --muted: #a0b0a9;
+      --line: #2b3933;
+      --accent: #66d6ad;
+      --accent-soft: #213b31;
+      --shadow: 0 24px 70px rgb(0 0 0 / 28%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 28px 20px;
+      background: var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    .profile {
+      width: min(100%, 440px);
+      position: relative;
+      overflow: hidden;
+      padding: 40px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      transition: background-color .25s ease, border-color .25s ease;
+    }
+    .profile::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 7px;
+      background: linear-gradient(90deg, var(--accent), #93d8b5);
+    }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .availability { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: .78rem; font-weight: 650; letter-spacing: .02em; }
+    .dot { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: #3cb982; box-shadow: 0 0 0 4px color-mix(in srgb, #3cb982 15%, transparent); }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 9px;
+      min-height: 40px; padding: 0 12px;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: var(--card); color: var(--text);
+      font: inherit; font-size: .78rem; font-weight: 650; cursor: pointer;
+      transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
+    }
+    .theme-toggle:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .theme-toggle:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: 3px; }
+    .theme-toggle svg { width: 16px; height: 16px; }
+    .identity { margin-top: 38px; }
+    .avatar {
+      width: 76px; height: 76px; display: grid; place-items: center;
+      border-radius: 24px; background: var(--accent-soft); color: var(--accent);
+      font-size: 1.55rem; font-weight: 750; letter-spacing: -.06em;
+    }
+    h1 { margin: 24px 0 7px; font-size: clamp(1.8rem, 7vw, 2.25rem); line-height: 1.12; letter-spacing: -.055em; }
+    .role { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.55; }
+    .divider { height: 1px; margin: 30px 0 26px; background: var(--line); }
+    .section-label { margin: 0 0 14px; color: var(--muted); font-size: .72rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill { padding: 9px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--page); color: var(--text); font-size: .84rem; font-weight: 650; }
+    .contact-actions { margin-top: 22px; }
+    .copy-button { min-height: 42px; padding: 0 15px; border: 0; border-radius: 11px; background: var(--accent); color: #fff; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; transition: opacity .2s ease, transform .2s ease; }
+    :root[data-theme="dark"] .copy-button { color: #102019; }
+    .copy-button:hover { opacity: .9; transform: translateY(-1px); }
+    .copy-button:focus-visible, .project-toggle:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: 3px; }
+    .projects { margin-top: 30px; }
+    .projects .section-label { margin-bottom: 12px; }
+    .project { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .project + .project { margin-top: 10px; }
+    .project-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px; border: 0; background: var(--card); color: var(--text); text-align: left; font: inherit; cursor: pointer; }
+    .project-title { min-width: 0; font-size: .88rem; line-height: 1.4; font-weight: 700; overflow-wrap: anywhere; }
+    .project-date { display: block; margin-top: 4px; color: var(--muted); font-size: .75rem; font-weight: 500; }
+    .chevron { flex: 0 0 auto; color: var(--accent); transition: transform .25s ease; }
+    .project-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+    .project-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+    .project-panel.is-open { grid-template-rows: 1fr; }
+    .project-panel-inner { min-height: 0; overflow: hidden; }
+    .project-content { padding: 0 15px 16px; color: var(--muted); font-size: .81rem; line-height: 1.6; overflow-wrap: anywhere; }
+    .project-content p { margin: 0 0 12px; }
+    .project-content p:last-child { margin-bottom: 0; }
+    .project-content strong { color: var(--text); }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .project-tag { padding: 4px 8px; border-radius: 7px; background: var(--accent-soft); color: var(--accent); font-size: .7rem; font-weight: 650; line-height: 1.35; }
+    .toast { position: fixed; z-index: 2; left: 50%; bottom: 24px; padding: 11px 17px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); box-shadow: var(--shadow); font-size: .85rem; font-weight: 700; opacity: 0; transform: translate(-50%, 12px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+    .footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 30px; color: var(--muted); font-size: .78rem; }
+    .footer-mark { color: var(--accent); font-size: 1.05rem; }
+    @media (max-width: 420px) {
+      body { padding: 18px 14px; }
+      .profile { padding: 28px 24px; border-radius: 23px; }
+      .identity { margin-top: 31px; }
+      .footer { align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="profile" aria-labelledby="name">
+    <div class="topline">
+      <span class="availability"><span class="dot" aria-hidden="true"></span>Building what's next</span>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+        <span id="theme-label">Light mode</span>
+      </button>
+    </div>
+    <section class="identity">
+      <div class="avatar" aria-hidden="true">MS</div>
+      <h1 id="name">Mohammed Shazi</h1>
+      <p class="role">Backend &amp; AI Software Engineer</p>
+    </section>
+    <div class="divider" aria-hidden="true"></div>
+    <section aria-labelledby="skills-heading">
+      <h2 class="section-label" id="skills-heading">Core technologies</h2>
+      <div class="skills">
+        <span class="skill">FastAPI</span>
+        <span class="skill">Python</span>
+        <span class="skill">PostgreSQL</span>
+      </div>
+    </section>
+    <div class="contact-actions"><button class="copy-button" type="button" id="copy-email">Copy email</button></div>
+    <section class="projects" aria-labelledby="projects-heading">
+      <h2 class="section-label" id="projects-heading">Featured projects</h2>
+      <article class="project">
+        <button class="project-toggle" type="button" aria-expanded="false" aria-label="Expand MediSync: AI-Powered Patient Triage System project" aria-controls="project-medisync">
+          <span class="project-title">MediSync: AI-Powered Patient Triage System<span class="project-date">May 2026 – Present</span></span>
+          <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </button>
+        <div class="project-panel" id="project-medisync" aria-hidden="true"><div class="project-panel-inner"><div class="project-content">
+          <p><strong>Summary:</strong> Scalable healthcare backend with secure REST APIs automating AI-powered patient triage, urgency classification, and specialist routing.</p>
+          <p><strong>Stack:</strong></p>
+          <div class="project-tags"><span class="project-tag">FastAPI</span><span class="project-tag">Celery</span><span class="project-tag">Redis</span><span class="project-tag">PostgreSQL</span><span class="project-tag">JWT RBAC</span><span class="project-tag">Google Gemini</span><span class="project-tag">ChromaDB</span></div>
+        </div></div></div>
+      </article>
+      <article class="project">
+        <button class="project-toggle" type="button" aria-expanded="false" aria-label="Expand Cognitive Adaptive AI Tutor project" aria-controls="project-tutor">
+          <span class="project-title">Cognitive Adaptive AI Tutor<span class="project-date">Oct 2025 – June 2026 · Code private, under paper review</span></span>
+          <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </button>
+        <div class="project-panel" id="project-tutor" aria-hidden="true"><div class="project-panel-inner"><div class="project-content">
+          <p><strong>Summary:</strong> Multi-agent adaptive tutoring platform using LLMs, RAG, student modeling, and dynamic scaffolding. Optimized with semantic chunking, ChromaDB, and caching—cutting retrieval latency from 147s to ~10–15s and generation latency from 90s to 14s.</p>
+          <p><strong>Highlights:</strong> 91% scaffolding accuracy; 4.34/5 average user satisfaction. Deployed on Railway + Vercel.</p>
+        </div></div></div>
+      </article>
+    </section>
+    <footer class="footer"><span>Thoughtful systems. Practical AI.</span><span class="footer-mark" aria-hidden="true">✳</span></footer>
+  </main>
+  <div class="toast" id="copy-toast" role="status" aria-live="polite">Copied!</div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById('theme-toggle');
+      const label = document.getElementById('theme-label');
+      const icon = document.getElementById('theme-icon');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      const savedTheme = localStorage.getItem('profile-theme');
+      const initialTheme = savedTheme === 'dark' || savedTheme === 'light'
+        ? savedTheme
+        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+      function setTheme(theme) {
+        const isDark = theme === 'dark';
+        root.dataset.theme = theme;
+        button.setAttribute('aria-pressed', String(isDark));
+        button.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+        label.textContent = `${isDark ? 'Dark' : 'Light'} mode`;
+        icon.innerHTML = isDark
+          ? '<path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"></path>'
+          : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>';
+        metaTheme.setAttribute('content', isDark ? '#111916' : '#f3f6f5');
+      }
+
+      setTheme(initialTheme);
+      button.addEventListener('click', () => {
+        const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        setTheme(nextTheme);
+        localStorage.setItem('profile-theme', nextTheme);
+      });
+
+      document.querySelectorAll('.project-toggle').forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+          const expanded = toggle.getAttribute('aria-expanded') === 'true';
+          const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+          const title = toggle.querySelector('.project-title').firstChild.textContent.trim();
+          toggle.setAttribute('aria-expanded', String(!expanded));
+          toggle.setAttribute('aria-label', `${expanded ? 'Expand' : 'Collapse'} ${title} project`);
+          panel.classList.toggle('is-open', !expanded);
+          panel.setAttribute('aria-hidden', String(expanded));
+        });
+      });
+
+      const toast = document.getElementById('copy-toast');
+      let toastTimer;
+      function showCopiedToast() {
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 1800);
+      }
+      function fallbackCopy(text) {
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch (_) { copied = false; }
+        field.remove();
+        return copied;
+      }
+      document.getElementById('copy-email').addEventListener('click', async () => {
+        const email = 'shazi@example.com';
+        let copied = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try { await navigator.clipboard.writeText(email); copied = true; } catch (_) { copied = fallbackCopy(email); }
+        } else {
+          copied = fallbackCopy(email);
+        }
+        if (copied) showCopiedToast();
+      });
+    })();
+  </script>
+</body>
+</html>
